@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTORA | Discover Moments. Experience Something Extraordinary.</title>
+    <meta name="description" content="Premium commercial event discovery and ticket booking platform for concerts, movies, sports, theatre, festivals, and comedy shows across India.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body class="light-mode">
+
+    <!-- ==========================================================================
+         1. STICKY NAVIGATION BAR
+         ========================================================================== -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" aria-label="EVENTORA Home">
+                <span class="logo-icon"><i class="fa-solid fa-ticket"></i></span>
+                <span>EVENT<span class="gradient-text">ORA</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#explore" class="nav-link">Explore Events</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li>
+                        <a href="#my-bookings" class="nav-link">
+                            My Booking <span class="nav-badge" id="navBookingCount">0</span>
+                        </a>
+                    </li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Day and Night Mode" title="Switch Day / Night Mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeLabel">Night</span>
+                </button>
+                <button class="btn btn-primary btn-sm" id="openAuthBtn">
+                    <i class="fa-regular fa-user"></i>
+                    <span id="authBtnLabel">Login / Get Started</span>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         2. CINEMATIC HERO SECTION WITH BACKGROUND VIDEO & IMAGE SLIDER
+         ========================================================================== -->
+    <section class="hero" id="home">
+        <!-- Royalty-Free Direct MP4 Concert & Stage Lights Video -->
+        <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1920&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-crowd-cheering-at-a-concert-14046-large.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-dj-playing-music-at-a-nightclub-4345-large.mp4" type="video/mp4">
+            <source src="https://videos.pexels.com/video-files/2022395/2022395-hd_1920_1080_30fps.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-grid">
+            <!-- Left Hero Copy -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>India's Premier Live Experience Platform</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Discover Moments.<br>
+                    <span class="gradient-text">Experience Something Extraordinary.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore the best concerts, movies, sports, festivals, and entertainment events happening around you. Find your next unforgettable experience.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#explore" class="btn btn-primary">
+                        <i class="fa-solid fa-compass"></i> Explore Events
+                    </a>
+                    <a href="#featured-carousel" class="btn btn-glass">
+                        <i class="fa-solid fa-play"></i> Discover More
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>150+</h4>
+                        <p>Curated Live Events</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>6 Cities</h4>
+                        <p>Mumbai, Delhi, Raipur & More</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9 ★</h4>
+                        <p>Audience Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hero Automatic Image Slider -->
+            <div class="hero-slider-wrapper">
+                <div class="hero-slider-card" aria-label="Spotlight Event Slider">
+                    <div class="hero-slides" id="heroSlidesContainer">
+                        <!-- Injected via JS -->
+                    </div>
+                    <div class="hero-slider-controls">
+                        <div class="slider-dots" id="heroSliderDots"></div>
+                        <div class="slider-arrows">
+                            <button class="slider-arrow-btn" id="heroPrevBtn" aria-label="Previous Slide">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-arrow-btn" id="heroNextBtn" aria-label="Next Slide">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#categories" class="scroll-indicator" aria-label="Scroll Down">
+            <span>Scroll</span>
+            <i class="fa-solid fa-angles-down"></i>
+        </a>
+    </section>
+
+    <!-- ==========================================================================
+         3. EVENT CATEGORIES SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="categories">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Browse By Genre</span>
+                <h2 class="section-title">Curated <span class="gradient-text">Event Categories</span></h2>
+                <p class="section-subtitle">Select a category below to instantly filter live shows, stadium matches, cinema premieres, and cultural festivals.</p>
+            </div>
+
+            <div class="categories-grid reveal" id="categoriesGrid">
+                <!-- Populated dynamically with counts -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. FEATURED EVENTS CAROUSEL SLIDER
+         ========================================================================== -->
+    <section class="section-padding carousel-section" id="featured-carousel">
+        <div class="container">
+            <div class="carousel-header reveal">
+                <div>
+                    <span class="section-tag"><i class="fa-solid fa-fire"></i> Trending Now</span>
+                    <h2 class="section-title" style="margin-bottom: 0;">Spotlight <span class="gradient-text">Featured Experiences</span></h2>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="carouselPrev" aria-label="Previous Featured Events">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button class="carousel-btn" id="carouselNext" aria-label="Next Featured Events">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="carousel-track-wrapper reveal">
+                <div class="carousel-track" id="featuredCarouselTrack">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. EXPLORE EVENTS (SEARCH, FILTER, SORT & 12 EVENT CARDS)
+         ========================================================================== -->
+    <section class="section-padding" id="explore">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag"><i class="fa-solid fa-sparkles"></i> Discover Experiences</span>
+                <h2 class="section-title">Explore All <span class="gradient-text">Upcoming Events</span></h2>
+                <p class="section-subtitle">Search by event title, city, or venue across Mumbai, Delhi, Bengaluru, Hyderabad, Pune, and Raipur.</p>
+            </div>
+
+            <!-- Interactive Search & Filter Controls -->
+            <div class="filter-bar reveal">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search events, cities (e.g., Raipur, Mumbai), or venues...">
+                </div>
+
+                <select id="categoryFilter" class="form-control" aria-label="Filter by Category">
+                    <option value="All">All Categories</option>
+                    <option value="Movies">Movies</option>
+                    <option value="Concerts">Concerts</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Theatre">Theatre</option>
+                    <option value="Festivals">Festivals</option>
+                    <option value="Comedy Shows">Comedy Shows</option>
+                </select>
+
+                <select id="sortFilter" class="form-control" aria-label="Sort Events">
+                    <option value="default">Sort By: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="date-asc">Date: Earliest First</option>
+                </select>
+
+                <button class="btn btn-glass" id="resetFiltersBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Show All
+                </button>
+            </div>
+
+            <!-- Event Cards Grid -->
+            <div class="events-grid" id="eventsGrid">
+                <!-- 12 Unique Event Cards injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. EVENT GALLERY & LIGHTBOX PREVIEW
+         ========================================================================== -->
+    <section class="section-padding" id="gallery" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag"><i class="fa-solid fa-camera-retro"></i> Captured Moments</span>
+                <h2 class="section-title">Cinematic <span class="gradient-text">Event Gallery</span></h2>
+                <p class="section-subtitle">Click any photograph to open the full-screen lightbox preview from past arena tours and festivals.</p>
+            </div>
+
+            <div class="gallery-grid reveal" id="galleryGrid">
+                <!-- Gallery Items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. INTERACTIVE TICKET BOOKING SYSTEM
+         ========================================================================== -->
+    <section class="section-padding" id="booking-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag"><i class="fa-solid fa-ticket-simple"></i> Instant Reservation</span>
+                <h2 class="section-title">Book Your <span class="gradient-text">Experience Pass</span></h2>
+                <p class="section-subtitle">Select an event, choose your ticket quantity, and generate an instant demo booking pass.</p>
+            </div>
+
+            <div class="booking-wrapper reveal">
+                <!-- Booking Form Panel -->
+                <div class="glass-panel">
+                    <div class="demo-disclaimer">
+                        <i class="fa-solid fa-circle-info" style="margin-top: 3px;"></i>
+                        <div>
+                            <strong>Frontend Demo Notice:</strong> This is an interactive frontend demonstration for Sysslan IT Solutions. No real payments are processed, and no actual tickets or seats are reserved.
+                        </div>
+                    </div>
+
+                    <form id="bookingForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="custName">Full Name *</label>
+                                <input type="text" id="custName" class="form-control" placeholder="e.g., Aarav Sharma" required>
+                                <span class="error-text" id="errName"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="custEmail">Email Address *</label>
+                                <input type="email" id="custEmail" class="form-control" placeholder="e.g., aarav@example.com" required>
+                                <span class="error-text" id="errEmail"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="custPhone">Phone Number (10-digit) *</label>
+                                <input type="tel" id="custPhone" class="form-control" placeholder="e.g., 9876543210" required>
+                                <span class="error-text" id="errPhone"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="ticketQty">Number of Tickets (1–10) *</label>
+                                <input type="number" id="ticketQty" class="form-control" value="2" min="1" max="10" required>
+                                <span class="error-text" id="errQty"></span>
+                            </div>
+
+                            <div class="form-group full">
+                                <label class="form-label" for="bookingEventSelect">Select Event *</label>
+                                <select id="bookingEventSelect" class="form-control" required>
+                                    <!-- Populated via JS -->
+                                </select>
+                                <span class="error-text" id="errEvent"></span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Price Calculation Summary -->
+                        <div class="price-summary-box">
+                            <div class="summary-row">
+                                <span>Selected Event</span>
+                                <strong id="summaryEventTitle" style="color: var(--text-primary);">—</strong>
+                            </div>
+                            <div class="summary-row">
+                                <span>Ticket Price (per pass)</span>
+                                <span id="summaryUnitPrice">₹0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Quantity</span>
+                                <span id="summaryQty">2</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Amount</span>
+                                <span class="gradient-text" id="summaryTotalAmount">₹0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                            <i class="fa-solid fa-check-circle"></i> Confirm Demo Booking
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Event Preview & Booking Confirmation Screen -->
+                <div>
+                    <!-- Selected Event Quick Preview Card -->
+                    <div class="glass-panel" id="bookingPreviewCard" style="margin-bottom: 1.5rem;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem;">Selected Event Snapshot</h3>
+                        <img id="previewEventImg" src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80" alt="Selected Event" style="width: 100%; height: 190px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <h4 id="previewEventName" style="font-family: var(--font-heading); font-size: 1.15rem; margin-bottom: 0.4rem;">Arijit Singh Live — Soulful Symphony Tour</h4>
+                        <p id="previewEventMeta" style="color: var(--text-secondary); font-size: 0.88rem;"><i class="fa-solid fa-location-dot" style="color: var(--accent-orange);"></i> DY Patil Stadium, Mumbai • 2026-12-20</p>
+                    </div>
+
+                    <!-- Booking Confirmation Screen (Shown after submit) -->
+                    <div class="confirmation-card" id="bookingConfirmationScreen">
+                        <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+                        <span class="status-pill" style="margin-bottom: 0.6rem;">Demo Confirmation</span>
+                        <h3 style="font-family: var(--font-heading); font-size: 1.5rem;">Booking Pass Generated!</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.3rem;">Your demo reservation has been saved to My Bookings.</p>
+
+                        <div class="ticket-receipt" id="confirmationReceipt">
+                            <!-- Filled dynamically -->
+                        </div>
+
+                        <a href="#my-bookings" class="btn btn-warm btn-sm">
+                            <i class="fa-solid fa-ticket"></i> View in My Bookings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. MY BOOKINGS SECTION (LOCALSTORAGE PERSISTENCE)
+         ========================================================================== -->
+    <section class="section-padding" id="my-bookings" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="carousel-header reveal">
+                <div>
+                    <span class="section-tag"><i class="fa-solid fa-wallet"></i> Your Passes</span>
+                    <h2 class="section-title" style="margin-bottom: 0;">My <span class="gradient-text">Demo Bookings</span></h2>
+                </div>
+                <button class="btn btn-glass btn-sm" id="clearBookingsBtn">
+                    <i class="fa-solid fa-trash-can"></i> Clear History
+                </button>
+            </div>
+
+            <div class="bookings-grid reveal" id="myBookingsGrid">
+                <!-- Populated from localStorage -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. CONTACT SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag"><i class="fa-solid fa-headset"></i> Get In Touch</span>
+                <h2 class="section-title">Connect With <span class="gradient-text">EVENTORA</span></h2>
+                <p class="section-subtitle">Have questions about event partnerships, group passes, or platform features? Reach out to our team.</p>
+            </div>
+
+            <div class="contact-grid reveal">
+                <!-- Contact Details & Official Social Links -->
+                <div class="glass-panel">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.6rem;">Platform Concierge</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem;">Built as a flagship Front-End Development Internship project at Sysslan IT Solutions.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Email Support</div>
+                                <strong>concierge@eventora-demo.in</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Helpline</div>
+                                <strong>+91 (771) 409-8820</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fa-solid fa-map-pin"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Headquarters</div>
+                                <strong>Sysslan IT Solutions, Raipur, Chhattisgarh, India</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <p style="font-size: 0.88rem; font-weight: 600; margin-bottom: 0.85rem;">Follow Our Official Channels</p>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Contact Form -->
+                <div class="glass-panel">
+                    <form id="contactForm" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="contactName">Your Name *</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Enter your full name" required>
+                                <span class="error-text" id="errContactName"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactEmail">Email Address *</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required>
+                                <span class="error-text" id="errContactEmail"></span>
+                            </div>
+
+                            <div class="form-group full">
+                                <label class="form-label" for="contactSubject">Subject *</label>
+                                <input type="text" id="contactSubject" class="form-control" placeholder="Event inquiry, partnership, or feedback" required>
+                                <span class="error-text" id="errContactSubject"></span>
+                            </div>
+
+                            <div class="form-group full">
+                                <label class="form-label" for="contactMessage">Message *</label>
+                                <textarea id="contactMessage" rows="4" class="form-control" placeholder="Write your message here..." required></textarea>
+                                <span class="error-text" id="errContactMessage"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Demo Inquiry
+                        </button>
+                    </form>
+
+                    <div id="contactSuccessMsg" style="display: none; margin-top: 1.25rem; padding: 1rem; border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-size: 0.9rem;">
+                        <i class="fa-solid fa-circle-check"></i> <strong>Demo Message Recorded!</strong> Thank you for testing the EVENTORA contact form. (No external email was dispatched in this frontend demo.)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         10. PREMIUM MULTI-COLUMN FOOTER
+         ========================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#home" class="brand-logo" style="margin-bottom: 1rem;">
+                        <span class="logo-icon"><i class="fa-solid fa-ticket"></i></span>
+                        <span>EVENT<span class="gradient-text">ORA</span></span>
+                    </a>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">
+                        Crafting cinematic event discovery experiences across India. From sold-out stadium concerts to intimate theatre nights.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#explore">Explore Events</a></li>
+                        <li><a href="#featured-carousel">Featured Spotlight</a></li>
+                        <li><a href="#gallery">Event Gallery</a></li>
+                        <li><a href="#my-bookings">My Bookings</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Event Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Movies')">Movies & Premieres</a></li>
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Concerts')">Live Concerts</a></li>
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Sports')">Stadium Sports</a></li>
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Theatre')">Theatre & Arts</a></li>
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Festivals')">Music Festivals</a></li>
+                        <li><a href="#explore" onclick="filterByCategoryFromFooter('Comedy Shows')">Comedy Shows</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Contact & Office</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot" style="color: var(--accent-purple); margin-right: 6px;"></i> Sysslan IT Solutions, Raipur</li>
+                        <li><i class="fa-solid fa-envelope" style="color: var(--accent-purple); margin-right: 6px;"></i> concierge@eventora-demo.in</li>
+                        <li><i class="fa-solid fa-phone" style="color: var(--accent-purple); margin-right: 6px;"></i> +91 (771) 409-8820</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 EVENTORA — Copyright &copy; <strong>Yogesh Kumar Yadav</strong> | Sysslan IT Solutions Front-End Internship. All Rights Reserved.</p>
+                <p>Frontend UI/UX Demonstration • No Real Transactions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         11. EVENT DETAILS MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+        <div class="modal-box">
+            <button class="modal-close" id="closeEventModal" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modalEventImg" src="" alt="Event Cover" class="modal-hero-img">
+            <div class="modal-content">
+                <span class="event-badge" id="modalEventCategory" style="position: static; display: inline-block; margin-bottom: 0.85rem;">Category</span>
+                <h2 id="modalEventTitle" style="font-family: var(--font-heading); font-size: 1.85rem; margin-bottom: 0.85rem;">Event Name</h2>
+                <p id="modalEventDesc" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;"></p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: rgba(255,255,255,0.04); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                    <div>
+                        <small style="color: var(--text-muted);">Date & Time</small>
+                        <p id="modalEventDateTime" style="font-weight: 600;"></p>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-muted);">Venue & City</small>
+                        <p id="modalEventVenue" style="font-weight: 600;"></p>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-muted);">Ticket Price</small>
+                        <p id="modalEventPrice" style="font-weight: 700; color: var(--accent-orange); font-size: 1.15rem;"></p>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-muted);">Sample Pass Info</small>
+                        <p id="modalEventAvailability" style="font-weight: 600; color: #34d399;"></p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" id="modalBookNowBtn">
+                        <i class="fa-solid fa-ticket"></i> Book Now
+                    </button>
+                    <button class="btn btn-glass" id="modalSecondaryClose">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         12. DEMO LOGIN / GET STARTED MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-box" style="max-width: 440px;">
+            <button class="modal-close" id="closeAuthModal" aria-label="Close Login Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-content">
+                <div class="logo-icon" style="margin-bottom: 1rem;"><i class="fa-solid fa-user-astronaut"></i></div>
+                <h3 id="authModalTitle" style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.4rem;">Welcome to EVENTORA</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Sign in with a demo profile to pre-fill your booking details automatically.</p>
+
+                <form id="demoAuthForm">
+                    <div class="form-group">
+                        <label class="form-label" for="authUserName">Display Name</label>
+                        <input type="text" id="authUserName" class="form-control" placeholder="e.g., Rohan Verma" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="authUserEmail">Email Address</label>
+                        <input type="email" id="authUserEmail" class="form-control" placeholder="rohan@example.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                        Continue to EVENTORA
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         13. GALLERY LIGHTBOX MODAL
+         ========================================================================== -->
+    <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+        <div class="modal-box" style="max-width: 920px; background: #06070d;">
+            <button class="modal-close" id="closeLightboxModal" aria-label="Close Lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Gallery Preview" style="width: 100%; max-height: 75vh; object-fit: contain; background: #000;">
+            <div style="padding: 1.25rem 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+                <h4 id="lightboxTitle" style="font-family: var(--font-heading);"></h4>
+                <span id="lightboxLocation" style="color: var(--text-secondary); font-size: 0.9rem;"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back To Top & Toast Notification Container -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js">    </script>
+</body>
+</html>
