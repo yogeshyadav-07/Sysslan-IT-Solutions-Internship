@@ -23,16 +23,19 @@
 - **Day & Night Theme Switcher:** Launches in a crisp **Day (Light) Mode** by default with an instant **Night (Dark) Mode** toggle saved persistently in `localStorage`.
 - **Cinematic Hero Experience:** Full-screen autoplaying, muted, looping concert video background with high-resolution fallback photography, gradient overlays, and an interactive **Spotlight Image Slider**.
 - **Glassmorphism & Micro-Interactions:** Frosted-glass cards, smooth hover elevations, scroll-reveal animations, toast notifications, and reduced-motion accessibility support.
+<img width="1342" height="646" alt="image" src="https://github.com/user-attachments/assets/bf28b075-c2ac-45ae-993d-6fd8f53452f9" />
 
 ### 🔍 Event Discovery & Filtering
 - **12 Curated Indian Events:** Covers **Movies, Concerts, Sports, Theatre, Festivals, and Comedy Shows** across major cities including **Mumbai, Delhi, Bengaluru, Hyderabad, Pune, and Raipur**.
 - **Real-Time Search & Filtering:** Search dynamically by event title, city, or venue; filter via interactive category cards or dropdowns; and sort by price or date without page reloads.
 - **Featured Events Carousel & Gallery Lightbox:** Horizontal featured event slider and a responsive photo gallery with a full-screen lightbox modal.
+<img width="1364" height="641" alt="image" src="https://github.com/user-attachments/assets/9e02cffa-adaa-4e7f-a577-2bfc4c2dab98" />
 
 ### 🎫 Interactive Demo Booking System
 - **Dynamic Price Calculator:** Automatically computes ticket totals (`Unit Price × Quantity`) as you select events or adjust ticket counts.
 - **Client-Side Form Validation:** Validates full name, email format, 10-digit Indian mobile numbers, and ticket limits (`1–10`).
 - **Persistent `localStorage` Pass History:** Generates a unique demo booking reference (`EVT-XXXXXX`), displays an instant digital pass receipt, and stores reservations inside **My Bookings**.
+<img width="1334" height="634" alt="image" src="https://github.com/user-attachments/assets/c56e22ac-d5fb-4bca-9ba2-5277d10e9058" />
 
 > **Frontend Demo Disclaimer:** This application is a standalone frontend demonstration. No real payment gateways are integrated, and no actual seats or commercial tickets are issued.
 
