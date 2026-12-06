@@ -13,7 +13,7 @@
 ## 🌐 Repository & Live Links
 
 - **GitHub Repository:** [yogeshyadav-07/Sysslan-IT-Solutions-Internship](https://github.com/yogeshyadav-07/Sysslan-IT-Solutions-Internship)
-- **Live Demo (GitHub Pages):** `https://yogeshyadav-07.github.io/Sysslan-IT-Solutions-Internship/` *(Enable via Settings → Pages)*
+- **Live Demo (GitHub Pages):** `https://sysslan-it-solutions-internship.vercel.app` 
 
 ---
 
